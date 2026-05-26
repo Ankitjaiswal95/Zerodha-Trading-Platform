@@ -1,0 +1,24 @@
+services:
+  - type: web_service
+    name: zerodha-backend
+    env: node
+    branch: main
+    root: backend
+    buildCommand: npm install
+    startCommand: npm run start
+    autoDeploy: true
+
+staticSites:
+  - name: zerodha-dashboard
+    branch: main
+    root: dashboard
+    buildCommand: npm install && npm run build
+    publishPath: build
+    autoDeploy: true
+
+  - name: zerodha-landing
+    branch: main
+    root: frontend
+    buildCommand: npm install && npm run build
+    publishPath: build
+    autoDeploy: true
