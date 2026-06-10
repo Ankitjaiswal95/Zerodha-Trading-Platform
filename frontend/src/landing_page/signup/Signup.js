@@ -21,7 +21,18 @@ export default function Signup() {
   const [serverError, setServerError] = useState("");
   const [success, setSuccess] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
-  const [dashboardPort, setDashboardPort] = useState(3001);
+
+  const getDefaultDashboardPort = () => {
+    if (process.env.REACT_APP_DASHBOARD_PORT) {
+      return Number(process.env.REACT_APP_DASHBOARD_PORT);
+    }
+    if (typeof window !== "undefined") {
+      return window.location.port === "3000" ? 3001 : 3000;
+    }
+    return 3000;
+  };
+
+  const [dashboardPort, setDashboardPort] = useState(getDefaultDashboardPort());
 
   // Reset errors and fields when switching tabs
   useEffect(() => {

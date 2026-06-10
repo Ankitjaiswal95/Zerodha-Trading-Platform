@@ -195,6 +195,8 @@ app.post("/signup", async (req, res) => {
   }
 });
 
+// NOTE: development-only seeding endpoint removed. Use `seed.js` with secure env injection to seed the DB.
+
 app.post("/login", async (req, res) => {
   try {
     const { identifier, password } = req.body;
@@ -267,6 +269,14 @@ const activeStocks = {
 
 function setupWebSocketServer(server) {
   const wss = new WebSocket.Server({ server });
+
+  wss.on("error", (error) => {
+    console.error("WebSocket server error:", error);
+    if (error.code === "EADDRINUSE") {
+      console.warn("WebSocket port is already in use. Retrying on the next port...");
+    }
+  });
+
   console.log("WebSocket Market Stream active.");
 
   // Broadcast ticks to all connected clients every 1 second
@@ -332,14 +342,15 @@ function setupWebSocketServer(server) {
 }
 
 function startServer(port) {
-  const server = app.listen(port, () => {
+  const server = app.listen(port);
+
+  server.on("listening", () => {
     console.log(`App started on port ${port}`);
     if (!dbConnected) {
       console.warn("Backend started in fallback mode because MongoDB is unavailable.");
     }
+    setupWebSocketServer(server);
   });
-
-  setupWebSocketServer(server);
 
   server.on("error", (error) => {
     if (error.code === "EADDRINUSE") {
