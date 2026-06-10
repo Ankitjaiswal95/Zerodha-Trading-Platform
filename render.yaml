@@ -7,6 +7,9 @@ services:
     buildCommand: npm install
     startCommand: npm run start
     autoDeploy: true
+    envVars:
+      - key: MONGO_URL
+        sync: false
 
 staticSites:
   - name: zerodha-dashboard

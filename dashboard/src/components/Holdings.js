@@ -17,7 +17,18 @@ const Holdings = () => {
       });
 
     // 2. Connect to real-time WebSockets
-    const ws = new WebSocket("ws://localhost:3002");
+    const getWsUrl = () => {
+      if (process.env.REACT_APP_API_URL) {
+        return process.env.REACT_APP_API_URL.replace(/^http/, "ws");
+      }
+      if (typeof window !== "undefined" && window.location.hostname.includes("onrender.com")) {
+        const backendHost = window.location.hostname.replace("dashboard", "backend");
+        return `wss://${backendHost}`;
+      }
+      return "ws://localhost:3002";
+    };
+
+    const ws = new WebSocket(getWsUrl());
     ws.onmessage = (event) => {
       try {
         const liveTicks = JSON.parse(event.data);

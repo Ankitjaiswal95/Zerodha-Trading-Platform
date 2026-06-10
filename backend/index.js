@@ -10,7 +10,13 @@ const { OrdersModel } = require("./model/OrdersModel");
 const { PositionsModel } = require("./model/PositionsModel");
 const { UserModel, hashPassword, verifyPassword } = require("./model/UserModel");
 
-dns.setServers(["8.8.8.8", "1.1.1.1"]);
+if (!process.env.RENDER) {
+  try {
+    dns.setServers(["8.8.8.8", "1.1.1.1"]);
+  } catch (err) {
+    console.warn("Could not set custom DNS servers, using system default:", err.message);
+  }
+}
 
 const PORT = process.env.PORT || 3002;
 const uri = process.env.MONGO_URL || "mongodb://127.0.0.1:27017/zerodha";
@@ -64,6 +70,39 @@ const fallbackHoldings = [
     price: 207.9,
     net: "+2.92%",
     day: "+0.80%",
+  },
+  {
+    name: "RELIANCE",
+    qty: 3,
+    avg: 2810.0,
+    price: 2875.2,
+    net: "+2.33%",
+    day: "-0.10%",
+  },
+  {
+    name: "TCS",
+    qty: 1,
+    avg: 3150.0,
+    price: 3194.8,
+    net: "+1.43%",
+    day: "+0.55%",
+  },
+  {
+    name: "SBIN",
+    qty: 4,
+    avg: 410.0,
+    price: 430.2,
+    net: "+4.88%",
+    day: "+0.75%",
+  },
+  {
+    name: "AXISBANK",
+    qty: 5,
+    avg: 850.0,
+    price: 840.1,
+    net: "-1.16%",
+    day: "-0.40%",
+    isLoss: true,
   },
 ];
 

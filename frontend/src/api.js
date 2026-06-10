@@ -1,7 +1,18 @@
 import axios from "axios";
 
+const getBaseUrl = () => {
+  if (process.env.REACT_APP_API_URL) {
+    return process.env.REACT_APP_API_URL;
+  }
+  if (typeof window !== "undefined" && window.location.hostname.includes("onrender.com")) {
+    const backendHost = window.location.hostname.replace("landing", "backend");
+    return `https://${backendHost}`;
+  }
+  return "http://localhost:3002";
+};
+
 const api = axios.create({
-  baseURL: process.env.REACT_APP_API_URL || "http://localhost:3002",
+  baseURL: getBaseUrl(),
   timeout: 10000,
 });
 

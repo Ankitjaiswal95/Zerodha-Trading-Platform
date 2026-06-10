@@ -18,7 +18,18 @@ const WatchList = () => {
   const [stocks, setStocks] = useState(initialWatchlist);
 
   useEffect(() => {
-    const ws = new WebSocket("ws://localhost:3002");
+    const getWsUrl = () => {
+      if (process.env.REACT_APP_API_URL) {
+        return process.env.REACT_APP_API_URL.replace(/^http/, "ws");
+      }
+      if (typeof window !== "undefined" && window.location.hostname.includes("onrender.com")) {
+        const backendHost = window.location.hostname.replace("dashboard", "backend");
+        return `wss://${backendHost}`;
+      }
+      return "ws://localhost:3002";
+    };
+
+    const ws = new WebSocket(getWsUrl());
 
     ws.onmessage = (event) => {
       try {
