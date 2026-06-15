@@ -104,12 +104,32 @@ const fallbackHoldings = [
     day: "-0.40%",
     isLoss: true,
   },
+  {
+    name: "TATAMOTORS",
+    qty: 6,
+    avg: 965.25,
+    price: 982.4,
+    net: "+1.78%",
+    day: "+0.63%",
+  },
+  {
+    name: "MARUTI",
+    qty: 1,
+    avg: 12250.0,
+    price: 11980.5,
+    net: "-2.20%",
+    day: "-0.35%",
+    isLoss: true,
+  },
 ];
 
 app.get("/allHoldings", async (req, res) => {
   try {
     if (dbConnected) {
       const holdings = await HoldingsModel.find();
+      if (holdings.length === 0) {
+        return res.json(fallbackHoldings);
+      }
       return res.json(holdings);
     }
 
@@ -139,7 +159,10 @@ app.post("/newOrder", async (req, res) => {
 
 app.post("/signup", async (req, res) => {
   try {
-    const { username, email, phone, password } = req.body;
+    const username = String(req.body.username || "").trim();
+    const email = String(req.body.email || "").trim().toLowerCase();
+    const phone = String(req.body.phone || "").replace(/\D/g, "");
+    const password = String(req.body.password || "");
 
     if (!username || !email || !phone || !password) {
       return res.status(400).json({ error: "All fields are required" });
@@ -199,7 +222,10 @@ app.post("/signup", async (req, res) => {
 
 app.post("/login", async (req, res) => {
   try {
-    const { identifier, password } = req.body;
+    const identifier = String(req.body.identifier || "").trim();
+    const normalizedIdentifier = identifier.toLowerCase();
+    const phoneIdentifier = identifier.replace(/\D/g, "");
+    const password = String(req.body.password || "");
 
     if (!identifier || !password) {
       return res.status(400).json({ error: "All fields are required" });
@@ -210,7 +236,11 @@ app.post("/login", async (req, res) => {
     }
 
     const user = await UserModel.findOne({
-      $or: [{ username: identifier }, { email: identifier }, { phone: identifier }],
+      $or: [
+        { username: identifier },
+        { email: normalizedIdentifier },
+        { phone: phoneIdentifier || identifier },
+      ],
     });
 
     if (!user) {

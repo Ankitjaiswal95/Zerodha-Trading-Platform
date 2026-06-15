@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 export default function RaiseTicket() {
     return ( 
@@ -9,103 +10,103 @@ export default function RaiseTicket() {
           <h4 className="mb-3">
              Account Opening
           </h4>
-          <a href="" style={{ textDecoration: "none", lineHeight: "2.5" }}>
+          <Link to="/support" style={{ textDecoration: "none", lineHeight: "2.5" }}>
             Online Account Opening
-          </a>
+          </Link>
           <br />
-          <a href="" style={{ textDecoration: "none", lineHeight: "2.5" }}>
+          <Link to="/support" style={{ textDecoration: "none", lineHeight: "2.5" }}>
             Offline Account Opening
-          </a>
+          </Link>
           <br />
-          <a href="" style={{ textDecoration: "none", lineHeight: "2.5" }}>
+          <Link to="/support" style={{ textDecoration: "none", lineHeight: "2.5" }}>
             Company, Partnership and HUF Account
-          </a>
+          </Link>
           <br />
-          <a href="" style={{ textDecoration: "none", lineHeight: "2.5" }}>
+          <Link to="/support" style={{ textDecoration: "none", lineHeight: "2.5" }}>
             Opening
-          </a>
+          </Link>
           <br />
-          <a href="" style={{ textDecoration: "none", lineHeight: "2.5" }}>
+          <Link to="/support" style={{ textDecoration: "none", lineHeight: "2.5" }}>
             NRI Account Opening
-          </a>
+          </Link>
           <br />
-          <a href="" style={{ textDecoration: "none", lineHeight: "2.5" }}>
+          <Link to="/support" style={{ textDecoration: "none", lineHeight: "2.5" }}>
             Charges at Zerodha
-          </a>
+          </Link>
           <br />
-          <a href="" style={{ textDecoration: "none", lineHeight: "2.5" }}>
+          <Link to="/support" style={{ textDecoration: "none", lineHeight: "2.5" }}>
             Zerodha IDFC FIRST Bank 3-in-1 Account
-          </a>
+          </Link>
           <br />
-          <a href="" style={{ textDecoration: "none", lineHeight: "2.5" }}>
+          <Link to="/support" style={{ textDecoration: "none", lineHeight: "2.5" }}>
             Getting Started
-          </a>
+          </Link>
           <br />
         </div>
         <div className="col-4 p-5 mt-2 mb-2">
           <h4 className="mb-3">
             Your Zerodha Account
           </h4>
-          <a href="" style={{ textDecoration: "none", lineHeight: "2.5" }}>
+          <Link to="/support" style={{ textDecoration: "none", lineHeight: "2.5" }}>
            Login Credentials
-          </a>
+          </Link>
           <br />
-          <a href="" style={{ textDecoration: "none", lineHeight: "2.5" }}>
+          <Link to="/support" style={{ textDecoration: "none", lineHeight: "2.5" }}>
             Account Modification and Segment Addition
-          </a>
+          </Link>
           <br />
-          <a href="" style={{ textDecoration: "none", lineHeight: "2.5" }}>
+          <Link to="/support" style={{ textDecoration: "none", lineHeight: "2.5" }}>
             DP ID and bank details
-          </a>
+          </Link>
           <br />
-          <a href="" style={{ textDecoration: "none", lineHeight: "2.5" }}>
+          <Link to="/support" style={{ textDecoration: "none", lineHeight: "2.5" }}>
             Your Profile
-          </a>
+          </Link>
           <br />
-          <a href="" style={{ textDecoration: "none", lineHeight: "2.5" }}>
+          <Link to="/support" style={{ textDecoration: "none", lineHeight: "2.5" }}>
             Transfer and convertion of shares 
-          </a>
+          </Link>
           <br />
         </div>
         <div className="col-4 p-5 mt-2 mb-2">
           <h4 className="mb-3">
              your Zerodha Account
           </h4>
-          <a href="" style={{ textDecoration: "none", lineHeight: "2.5" }}>
+          <Link to="/support" style={{ textDecoration: "none", lineHeight: "2.5" }}>
             Margin,product and Order types
-          </a>
+          </Link>
           <br />
-          <a href="" style={{ textDecoration: "none", lineHeight: "2.5" }}>
+          <Link to="/support" style={{ textDecoration: "none", lineHeight: "2.5" }}>
             Kite Web and Mobole
-          </a>
+          </Link>
           <br />
-          <a href="" style={{ textDecoration: "none", lineHeight: "2.5" }}>
+          <Link to="/support" style={{ textDecoration: "none", lineHeight: "2.5" }}>
             Trading FAQs
-          </a>
+          </Link>
           <br />
-          <a href="" style={{ textDecoration: "none", lineHeight: "2.5" }}>
+          <Link to="/support" style={{ textDecoration: "none", lineHeight: "2.5" }}>
             Corporate Actions
-          </a>
+          </Link>
           <br />
-          <a href="" style={{ textDecoration: "none", lineHeight: "2.5" }}>
+          <Link to="/support" style={{ textDecoration: "none", lineHeight: "2.5" }}>
            Sentinel
-          </a>
+          </Link>
           <br />
-          <a href="" style={{ textDecoration: "none", lineHeight: "2.5" }}>
+          <Link to="/support" style={{ textDecoration: "none", lineHeight: "2.5" }}>
            Kite API
-          </a>
+          </Link>
           <br />
-          <a href="" style={{ textDecoration: "none", lineHeight: "2.5" }}>
+          <Link to="/support" style={{ textDecoration: "none", lineHeight: "2.5" }}>
             Pi and other platform
-          </a>
+          </Link>
           <br />
-          <a href="" style={{ textDecoration: "none", lineHeight: "2.5" }}>
+          <Link to="/support" style={{ textDecoration: "none", lineHeight: "2.5" }}>
             Stockreports+
-          </a>
+          </Link>
           <br />
-          <a href="" style={{ textDecoration: "none", lineHeight: "2.5" }}>
+          <Link to="/support" style={{ textDecoration: "none", lineHeight: "2.5" }}>
             GTT
-          </a>
+          </Link>
           <br />
         </div>
       </div>

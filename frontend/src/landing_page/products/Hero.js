@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 export default function Hero() {
     return (
@@ -8,7 +9,7 @@ export default function Hero() {
          Zerodha product 
         </h3>
         <p className='fs-5 text-center  mb-2'>Sleek, modern, and intuitive trading platforms</p>
-        <p  className="fs-6 text-center mt-2 mb-5">Check out our <a href="#" style={{textDecoration: "none"}} >investment offerings <i class="fa fa-long-arrow-right" aria-hidden="true"></i> </a></p>
+        <p  className="fs-6 text-center mt-2 mb-5">Check out our <Link to="/product" style={{textDecoration: "none"}} >investment offerings <i className="fa fa-long-arrow-right" aria-hidden="true"></i> </Link></p>
         
       </div>
     </div>

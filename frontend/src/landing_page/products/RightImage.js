@@ -4,7 +4,7 @@ export default function RightImage ({
      imageURL,
     productName,
     productDescription,
-    LearnMore,
+    learnMore,
 }) {
     return (
            <div className="container mt-5">
@@ -13,11 +13,11 @@ export default function RightImage ({
           <h1>{productName}</h1>
           <p>{productDescription}</p>
           <div>
-            <a href={LearnMore} style={{marginLeft: "5px", textDecoration: "none"}}>Learn more <i class="fa fa-long-arrow-right" aria-hidden="true"></i> </a>
+            <a href={learnMore} style={{marginLeft: "5px", textDecoration: "none"}}>Learn more <i className="fa fa-long-arrow-right" aria-hidden="true"></i> </a>
           </div>
         </div>
         <div className="col-6">
-          <img src={imageURL} />
+          <img src={imageURL} alt={productName} />
         </div>
       </div>
     </div>

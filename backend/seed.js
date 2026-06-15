@@ -78,6 +78,23 @@ const fallbackHoldings = [
     day: "-0.40%",
     isLoss: true,
   },
+  {
+    name: "TATAMOTORS",
+    qty: 6,
+    avg: 965.25,
+    price: 982.4,
+    net: "+1.78%",
+    day: "+0.63%",
+  },
+  {
+    name: "MARUTI",
+    qty: 1,
+    avg: 12250.0,
+    price: 11980.5,
+    net: "-2.20%",
+    day: "-0.35%",
+    isLoss: true,
+  },
 ];
 
 async function seed() {

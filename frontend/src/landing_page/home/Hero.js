@@ -5,7 +5,7 @@ export default function Hero() {
     return (
     <div className='container p-5 mb-2'>
         <div className='row text-center' >
-            <img src='media/homeHero.png'  alt= 'Hero Image' className ='mb-2' />
+            <img src='media/homeHero.png'  alt='Home hero illustration' className ='mb-2' />
             <h1 className='mt-5'>
                 Invest in everything
             </h1>

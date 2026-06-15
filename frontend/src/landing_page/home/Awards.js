@@ -38,7 +38,7 @@ export default function Awards() {
 
 
                 </div>
-                <img src='media/pressLogos.png' style= {{width: "90%"}} />
+<img src='media/pressLogos.png' alt='Press logos' style= {{width: "90%"}} />
               
             </div>
   

@@ -34,6 +34,19 @@ export default function Signup() {
 
   const [dashboardPort, setDashboardPort] = useState(getDefaultDashboardPort());
 
+  const getDashboardUrl = () => {
+    if (process.env.REACT_APP_DASHBOARD_URL) {
+      return process.env.REACT_APP_DASHBOARD_URL;
+    }
+    if (typeof window !== "undefined" && window.location.hostname.includes("onrender.com")) {
+      const dashboardHost = window.location.hostname.replace("landing", "dashboard");
+      return `https://${dashboardHost}`;
+    }
+    return `http://localhost:${dashboardPort}`;
+  };
+
+  const dashboardUrl = getDashboardUrl();
+
   // Reset errors and fields when switching tabs
   useEffect(() => {
     setErrors({});
@@ -147,11 +160,11 @@ export default function Signup() {
   useEffect(() => {
     if (success) {
       const redirectTimer = setTimeout(() => {
-        window.location.href = `http://localhost:${dashboardPort}`;
+        window.location.href = dashboardUrl;
       }, 3500);
       return () => clearTimeout(redirectTimer);
     }
-  }, [success, dashboardPort]);
+  }, [success, dashboardUrl]);
 
   return (
     <div className="signup-page-container">
@@ -203,7 +216,7 @@ export default function Signup() {
               </div>
 
               <a
-                href={`http://localhost:${dashboardPort}`}
+                href={dashboardUrl}
                 className="success-action-btn"
               >
                 Go to Kite Dashboard

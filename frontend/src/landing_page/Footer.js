@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 export default function Footer() {
     return (
@@ -14,74 +15,74 @@ export default function Footer() {
 
              <div className='col'>
                 <h5>Account</h5>
-                <a  href=''  style={{textDecoration: "none"}}>Open demat account</a>
+                <Link to='/signup'  style={{textDecoration: "none"}}>Open demat account</Link>
                 <br/>
-                <a href=''  style={{textDecoration: "none"}}>Minor demat account</a>
+                <Link to='/signup'  style={{textDecoration: "none"}}>Minor demat account</Link>
                 <br/>
-                <a href='' style={{textDecoration: "none"}}>NRI demat account</a>
+                <Link to='/signup' style={{textDecoration: "none"}}>NRI demat account</Link>
                 <br/>
-                <a href='' style={{textDecoration: "none"}}>Commodity</a>
+                <Link to='/signup' style={{textDecoration: "none"}}>Commodity</Link>
                 <br/>
-                <a href='' style={{textDecoration: "none"}}> Dematerialisation</a>
+                <Link to='/signup' style={{textDecoration: "none"}}> Dematerialisation</Link>
                 <br/>
-                <a href='' style={{textDecoration: "none"}}>Fund transfer</a>
+                <Link to='/signup' style={{textDecoration: "none"}}>Fund transfer</Link>
                 <br/>
-                <a href='' style={{textDecoration: "none"}}>MTF</a>
+                <Link to='/signup' style={{textDecoration: "none"}}>MTF</Link>
                 <br/>
-                <a href='' style={{textDecoration: "none"}}>Referral program</a>
+                <Link to='/signup' style={{textDecoration: "none"}}>Referral program</Link>
 
             </div>
 
              <div className='col'>
                 <h5> Support</h5>
-                 <a href='' style={{textDecoration: "none"}}>Contact us</a>
+                 <Link to='/support' style={{textDecoration: "none"}}>Contact us</Link>
                  <br/>
-                  <a href='' style={{textDecoration: "none"}}>Support portal</a>
+                  <Link to='/support' style={{textDecoration: "none"}}>Support portal</Link>
                   <br/>
-                 <a href='' style={{textDecoration: "none"}}>Status of your complaints</a>
+                 <Link to='/support' style={{textDecoration: "none"}}>Status of your complaints</Link>
                  <br/>
-                 <a href='' style={{textDecoration: "none"}}>Bulletin</a>
+                 <Link to='/support' style={{textDecoration: "none"}}>Bulletin</Link>
                  <br/>
-                 <a href='' style={{textDecoration: "none"}}>Circular</a>
+                 <Link to='/support' style={{textDecoration: "none"}}>Circular</Link>
                  <br/>
-                 <a href='' style={{textDecoration: "none"}}>Z-Connect blog</a>
+                 <Link to='/support' style={{textDecoration: "none"}}>Z-Connect blog</Link>
                   <br/>
-                 <a href='' style={{textDecoration: "none"}}>Downloads</a>
+                 <Link to='/support' style={{textDecoration: "none"}}>Downloads</Link>
                 
             </div>
 
               <div className='col'>
               <h5>Company</h5>
-            <a href='' style={{textDecoration: "none"}}>About</a>
+            <Link to='/about' style={{textDecoration: "none"}}>About</Link>
              <br/>
-            <a href='' style={{textDecoration: "none"}}>Philosophy</a>
+            <Link to='/about' style={{textDecoration: "none"}}>Philosophy</Link>
              <br/>
-            <a href='' style={{textDecoration: "none"}}>Press & media</a>
+            <Link to='/about' style={{textDecoration: "none"}}>Press & media</Link>
              <br/>
-            <a href='' style={{textDecoration: "none"}}>Careers</a>
+            <Link to='/about' style={{textDecoration: "none"}}>Careers</Link>
              <br/>
-            <a href='' style={{textDecoration: "none"}}>Zerodha Cares (CSR)</a>
+            <Link to='/about' style={{textDecoration: "none"}}>Zerodha Cares (CSR)</Link>
              <br/>
-            <a href='' style={{textDecoration: "none"}}>Zerodha.tech</a>
+            <Link to='/about' style={{textDecoration: "none"}}>Zerodha.tech</Link>
              <br/>
-            <a href='' style={{textDecoration: "none"}}>Open source</a>
+            <Link to='/about' style={{textDecoration: "none"}}>Open source</Link>
             </div>
 
             <div className= 'col'>
               <h5>Quick links</h5>
-            <a href='' style={{textDecoration: "none"}}>Upcoming IPOs</a>
+            <Link to='/pricing' style={{textDecoration: "none"}}>Upcoming IPOs</Link>
              <br/>
-            <a href='' style={{textDecoration: "none"}}>Brokerage charges</a>
+            <Link to='/pricing' style={{textDecoration: "none"}}>Brokerage charges</Link>
              <br/>
-            <a href='' style={{textDecoration: "none"}}>Market holidays</a>
+            <Link to='/pricing' style={{textDecoration: "none"}}>Market holidays</Link>
              <br/>
-            <a href='' style={{textDecoration: "none"}}>Economic calendar</a>
+            <Link to='/pricing' style={{textDecoration: "none"}}>Economic calendar</Link>
              <br/>
-            <a href='' style={{textDecoration: "none"}}>Calculators</a>
+            <Link to='/pricing' style={{textDecoration: "none"}}>Calculators</Link>
              <br/>
-            <a href='' style={{textDecoration: "none"}}>Markets</a>
+            <Link to='/pricing' style={{textDecoration: "none"}}>Markets</Link>
              <br/>
-            <a href='' style={{textDecoration: "none"}}>Sectors</a>
+            <Link to='/pricing' style={{textDecoration: "none"}}>Sectors</Link>
             </div>
         </div>
         <div className= "mt-5  text-muted" style={{fontSize: "12px"}}>

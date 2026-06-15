@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 export default function Team() {
 
@@ -20,7 +21,7 @@ export default function Team() {
 
     <p>Playing basketball is his zen.</p>
 
-    <p>Connect on <a href="#" style={{textDecoration:"none"}}>Homepage</a> / <a href="#"style={{textDecoration:"none"}}>TradingQnA</a> / <a href="#" style={{textDecoration:"none"}}>Twitter</a></p>
+    <p>Connect on <Link to="/" style={{textDecoration:"none"}}>Homepage</Link> / <a href="https://tradingqna.com" target="_blank" rel="noreferrer noopener" style={{textDecoration:"none"}}>TradingQnA</a> / <a href="https://twitter.com" target="_blank" rel="noreferrer noopener" style={{textDecoration:"none"}}>Twitter</a></p>
 
             
             </div>

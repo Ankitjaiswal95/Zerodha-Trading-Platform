@@ -69,6 +69,7 @@ test-results/
 logs/
 *.log
 *.log.*
+.codex-run-logs/
 
 # ============================================
 # Temporary & OS Files
@@ -116,4 +117,3 @@ mongostore/
 *.key
 *.crt
 *.cert
-
